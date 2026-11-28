@@ -2,15 +2,15 @@
 
 ## Tools and use cases
 
-ChatGPT assisted with reading the rubric, planning the case study, drafting the redesigned homepage and native-radio concept demo, improving the contact demo, designing verification checks, and drafting the documentation and presentation materials. Assignment 3 is the baseline. Its AI usage is documented in [the Assignment 3 report](assignment3-ai-usage-report.md).
+ChatGPT assisted with reading the rubric, planning the case study, drafting earlier redesigns and the selected Bento Lab implementation, improving the contact demo, designing verification checks, and drafting the documentation and presentation materials. Assignment 3 is the baseline. Its AI usage is documented in [the Assignment 3 report](assignment3-ai-usage-report.md).
 
 ## Benefits and challenges
 
-The initial AI suggestion was an expandable case study. Mohammed felt it was too similar to Assignment 3 and said the complete Figma screens were unavailable. He described linking screens, working with students to revise the homepage, and collaborating in Figma. The redesign uses that account and pairs the original sign-in screenshot with a new illustrative demo. Native radio controls and CSS selectors make the demo usable without adding JavaScript.
+The initial AI suggestion was an expandable case study. Mohammed felt it was too similar to Assignment 3 and said the complete Figma screens were unavailable. He described linking screens, working with students to revise the homepage, and collaborating in Figma. Those points informed the project description. Mohammed reviewed six generated visual concepts and chose Bento Lab. He selected three course repositories and asked for a visible theme flip and smooth motion. The final version uses the original screenshots, and the design boards used illustrative placeholders.
 
 ## Learning outcomes and responsible use
 
-Review the radio inputs, labels, and CSS selectors. Try each view with keyboard and touch, then compare the demo form's validation with an actual form submission. After review, describe in your own words what you learned, which suggestions you modified, and exactly how you verified those edits. Agent-run checks are listed separately in the testing checklist.
+Review how theme variables, reduced motion, and navigation to a filtered project work. Compare the form’s demonstration with real message delivery. After review, describe in your own words what you learned, which suggestions you modified, and exactly how you verified those edits. Agent-run checks are listed separately in the testing checklist.
 
 ## Usage log
 
@@ -20,6 +20,8 @@ Review the radio inputs, labels, and CSS selectors. Try each view with keyboard 
 | A01 | ChatGPT (GPT-6) | 2026-11-28 | Initial implementation patch | `index.html`, `css/styles.css`, `js/script.js` | Original patch retained for evidence. Student review pending. |
 | A02 | ChatGPT (GPT-6) | 2026-11-28 | Documentation, presentation, and verification drafts | `README.md`, `docs/`, `presentation/` | Original drafts retained for evidence. Student review pending. |
 | A03 | ChatGPT (GPT-6) | 2026-11-28 | Redesigned landing page, student hub concept demo, revised documentation and slides, and verification | `index.html`, `css/styles.css`, `README.md`, `docs/`, `presentation/` | Mohammed provided the design direction and personal project details. Student code review and individual verification are pending. |
+| A04 | ChatGPT image generation | 2026-11-28 | Six homepage mockups on two concept boards | Design reference | Mohammed selected Bento Lab. The original mockups are retained for evidence. |
+| A05 | ChatGPT (GPT-6) | 2026-11-28 | Bento Lab implementation, testing, revised documentation and slides | Portfolio source, local assets, docs, presentation | Mohammed chose the final design and supplied the coursework URLs and motion direction. His personal code review and test results are pending. |
 
 Add any other conversations, artifacts, AI-assisted presentation work, or tools used. Keep full conversations and original outputs in the separate Blackboard evidence ZIP, with `conversations/` and `artifacts/` folders.
 
