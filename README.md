@@ -37,3 +37,7 @@ See [Technical Documentation](docs/technical-documentation.md) and [Testing Chec
 ## AI assistance
 
 ChatGPT helped review design options, implement the approved design, and prepare verification and presentation material. See the [Assignment 4 AI usage report](docs/ai-usage-report.md). Original evidence goes in the separate Blackboard ZIP.
+
+## Live site
+
+[Open the portfolio](https://shublaq.github.io/202339150-MohammedShublaq-assignment4/)
