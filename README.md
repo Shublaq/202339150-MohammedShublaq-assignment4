@@ -10,7 +10,6 @@ A responsive personal portfolio created for SWE 363, Web Engineering at KFUPM. I
 
 Assignment 4 builds on my earlier portfolio assignments with a redesigned homepage, light and dark themes, skill shortcuts, responsive tiles, and presentation materials. The site brings together two projects and three selected Web Engineering labs.
 
-![Portfolio project preview](assets/images/kfupm-hub.webp)
 
 ## Features
 
