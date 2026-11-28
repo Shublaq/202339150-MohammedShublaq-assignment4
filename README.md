@@ -1,6 +1,6 @@
 # Mohammed Shublaq | Personal Portfolio
 
-My Web Engineering portfolio at KFUPM features two course projects and recent public repositories. Assignment 4 expands the KFUPM Hub project into a short Figma case study and improves keyboard navigation and contact demo wording.
+My Web Engineering portfolio at KFUPM features two course projects and recent public repositories. Assignment 4 redesigns the homepage around KFUPM Hub, adds an interactive student dashboard concept, and improves keyboard navigation and contact demo wording.
 
 ## Run locally
 
@@ -14,12 +14,12 @@ Open [http://localhost:8000/](http://localhost:8000/) when using Python. On Wind
 
 ## Explore the site
 
-- From **Projects**, choose **UI/UX** and open **Explore the KFUPM Hub case study** to read about the student workflow, the team's design, and the Figma prototype. The card image shows the student sign-in screen.
+- Choose **Explore KFUPM Hub** from the homepage. Read how the team refined its Figma prototype, then switch between **Assignments**, **Announcements**, and **Course files** in the concept demo. The homepage screenshot shows the original Figma sign-in screen. The demo uses illustrative content.
 - Choose **All** to compare both projects. The category and sort controls work together, and the project count updates as you filter.
 - Use the **Dark theme** switch in the navigation. The site remembers your choice for this browser and address.
 - Under **Recent GitHub Repositories**, select a repository to see its source. If the list is unavailable, use **Retry loading repositories** or the permanent GitHub profile link.
 - Use the email link for real messages. Use **Check message** to try form validation with sample text. The form is a demo.
-- On a keyboard, press Tab to reach **Skip to main content**. The case study opens and closes with Enter or Space.
+- On a keyboard, press Tab to reach **Skip to main content**. Tab to the selected student hub option and use the arrow keys to switch views.
 
 ## Project structure
 
