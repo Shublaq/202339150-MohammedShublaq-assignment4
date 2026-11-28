@@ -63,10 +63,24 @@ button, input, textarea, select { font: inherit; }
 
 button:focus-visible,
 a:focus-visible,
-select:focus-visible {
+select:focus-visible,
+summary:focus-visible {
     outline: 3px solid var(--link);
     outline-offset: 4px;
 }
+
+.skipLink {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 8px 12px;
+    transform: translateY(-200%);
+    background: var(--surface);
+    color: var(--link);
+}
+
+.skipLink:focus { transform: none; }
 
 /* Keep white hero text on a dedicated dark surface in BOTH themes. */
 header {
@@ -284,6 +298,27 @@ select {
 
 .projectCard h3 { padding: 24px 24px 0; }
 .projectCard p { padding: 0 24px 24px; }
+
+.projectCaseStudy {
+    margin: 0 24px 24px;
+    border-top: 1px solid var(--border);
+}
+
+.projectCaseStudy summary {
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--link);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.projectCaseStudy dt {
+    margin-top: 12px;
+    color: var(--heading);
+    font-weight: 700;
+}
+
+.projectCaseStudy dd { margin-top: 3px; }
 
 .repositoriesGrid {
     display: grid;

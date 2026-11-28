@@ -190,6 +190,7 @@ const messageInput = document.getElementById("message");
 
 // Let our submit handler control when browser validation runs.
 contactForm.noValidate = true;
+document.getElementById("validateMessage").disabled = false;
 
 contactForm.addEventListener("submit", function (event) {
     event.preventDefault();

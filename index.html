@@ -13,7 +13,7 @@
 </head>
 
 <body>
-
+    <a class="skipLink" href="#mainContent">Skip to main content</a>
     <!-- Header containing the navigation and introduction -->
     <header id="home">
         <nav aria-label="Main navigation">
@@ -52,7 +52,7 @@
     </header>
 
     <!-- Main portfolio content -->
-    <main>
+    <main id="mainContent" tabindex="-1">
         <!-- Personal background and skills -->
         <section id="about" class="pageSection">
             <h2>About Me</h2>
@@ -135,14 +135,20 @@
                 >
                     <h3>KFUPM Hub</h3>
                     <p>
-                        I helped design an interactive Figma prototype for a
-                        centralized student platform that combined assignments,
-                        announcements, course files, calendars, and instructor
-                        communication from Blackboard, email, and Microsoft
-                        Teams. The project involved requirements analysis,
-                        interface design, and applying the software development
-                        lifecycle to produce a functional final prototype.
+                        I helped design a Figma prototype for a student hub that
+                        brings coursework and instructor updates into one place.
                     </p>
+                    <details class="projectCaseStudy">
+                        <summary>Explore the KFUPM Hub case study</summary>
+                        <dl>
+                            <dt>The problem</dt>
+                            <dd>Students switch between Blackboard, email, and Microsoft Teams to check coursework and instructor updates.</dd>
+                            <dt>The design</dt>
+                            <dd>Our team used requirements analysis and interface design to bring assignments, announcements, course files, and a calendar into one prototype. The preview above shows the student sign-in screen.</dd>
+                            <dt>What I learned</dt>
+                            <dd>I enjoyed working in Figma and seeing how a list of requirements could become a prototype that someone could click through.</dd>
+                        </dl>
+                    </details>
                 </article>
             </div>
         </section>
@@ -164,10 +170,8 @@
 
             <p>
                 You can contact me at
-                <a href="mailto:mohammed.sheblaq@gmail.com">
-                    mohammed.sheblaq@gmail.com
-                </a>
-                or use the form below.
+                <a href="mailto:mohammed.sheblaq@gmail.com">mohammed.sheblaq@gmail.com</a>.
+                The form below demonstrates browser validation.
             </p>
 
             <p class="formNote">
@@ -177,20 +181,20 @@
             <form id="contactForm">
                 <div class="formGroup">
                     <label for="name">Name</label>
-                    <input id="name" type="text" name="name" required>
+                    <input id="name" type="text" required>
                 </div>
                 
                 <div class="formGroup">
                     <label for="email">Email</label>
-                    <input id="email" type="email" name="email" required>
+                    <input id="email" type="email" required>
                 </div>
 
                 <div class="formGroup">
                     <label for="message">Message</label>
-                    <textarea id="message" rows="6" name="message" required></textarea>
+                    <textarea id="message" rows="6" required></textarea>
                 </div>
 
-                <button type="submit" class="primaryButton">Send Message</button>
+                <button id="validateMessage" type="submit" class="primaryButton" disabled>Check message</button>
                 <p id="formStatus" role="status" aria-atomic="true"></p>
             </form>
         </section>
