@@ -1,54 +1,25 @@
-# Assignment 3 Verification Record
+# Assignment 4 Testing Checklist
 
-Verification date: 2026-11-21 (Asia/Riyadh).
+## Local verification
 
-## Agent-run checks
+The Assignment 4 checks cover the site from a local HTTP server. The GitHub success, failure, and retry scenarios use controlled responses so they can be repeated without API rate limits. Historical checks from the baseline are available in the [Assignment 3 checklist](assignment3-testing-checklist.md).
 
-| Check | Result | Scope |
-|---|---|---|
-| JavaScript syntax | Passed | Both JS files checked with Node |
-| Local asset references | Passed | HTML stylesheet, scripts, images, and favicon exist |
-| Functional DOM checks | 32 passed | Filter/sort combinations, theme persistence/storage failure, form validation, API loading/error/empty/retry/timeout and safe rendering |
-| Theme color checks | 48 combinations passed | 46 text combinations at 5.17:1 or higher; two form/select boundary combinations at 3:1 or higher |
-| Startup checks | Six passed | Switch/sort/count occupy initial HTML space; controls enable after initialization; SVG favicon exists |
-| Delivery patches | Passed | Each update reproduces the expected Git tree when applied to its baseline |
+| Check | Local result |
+| --- | --- |
+| Chromium layout | Passed at 320, 390, 768, and 1280 CSS pixels with the case study open. No horizontal overflow. |
+| Keyboard and touch | Skip link focused the main landmark. Enter and Space toggled the case study. Touch opened it with JavaScript disabled. |
+| Project state | Filtering changed the project count and preserved the selected sort and open case study. Reload reset the disclosure. |
+| Theme and accessibility | The theme survived reload. axe reported zero violations in the tested light and dark states. |
+| Contact | Invalid data showed an error, editing cleared it, and valid sample input showed success without navigation. The button stayed disabled with JavaScript off. |
+| GitHub list | A controlled 503 response showed an error, and Retry rendered the controlled success response. A separate command-line request confirmed the public endpoint responded. |
+| Local mobile Lighthouse 13.6.0 | Performance 100, Accessibility 100, Best Practices 96, SEO 100. The Best Practices audit flagged a GitHub API network error from the audit browser. |
 
-DOM simulation and mathematical contrast checks do not measure rendered browser layout or a Lighthouse score.
+Local results cover Chromium, including emulated touch. Physical-device and second-browser checks, and a live check from the deployed URL, are pending.
 
-## Student-run checks
+## Before submission
 
-The results below follow the student's explicit confirmation in the complete C01 conversation. Desktop screenshots additionally show both themes and successful API rendering.
-
-| Check | Result | Details |
-|---|---|---|
-| Desktop layout and project images | Passed | Full-page screenshots in Light and Dark |
-| Filtering and sorting | Passed | User explicitly confirmed working; combined behavior covered by agent checks |
-| Mobile layout | Passed, user-confirmed | 320px and 768px checks requested and confirmed; no clipping/sideways scrolling reported |
-| Theme and reload | Passed, user-confirmed | Saved preference survives refresh |
-| Contact validation | Passed, user-confirmed | Empty/invalid inputs rejected; valid input produces the demo confirmation |
-| Keyboard | Passed, user-confirmed | Tab focus and Enter/Space button operation |
-| Live API and failure recovery | Passed, user-confirmed | Blocked API request, unblocked, and retried successfully |
-| Additional browser | Passed, user-confirmed | Core functionality; exact browser/version was not recorded |
-
-A physical-phone or screen-reader test is not claimed. The initial theme defect was found through student review, corrected, and followed by screenshots showing the corrected presentation.
-
-## Mobile Lighthouse
-
-The original uploaded report used localhost, an emulated Moto G Power, Slow 4G throttling, Lighthouse 13.5.0, and Chromium 157.0.0.0.
-
-| Category | Original supplied report | Final student-reported result |
-|---|---:|---:|
-| Performance | 91 | 100 |
-| Accessibility | 100 | 100 |
-| Best Practices | 96 | 100 |
-| SEO | 100 | 100 |
-
-The original run recorded CLS 0.193 and a missing favicon 404. The code now reserves the initial space for the theme/sort controls and count, and declares a real SVG favicon. The student reported perfect scores after rerunning. The final numeric CLS was not supplied and is not inferred from the overall score.
-
-## Submission items
-
-Submit the public Assignment 3 repository link after final documentation is included on `main`, plus the completed evidence ZIP:
-
-`202339150-MohammedShublaq-assignment3-ai-evidence.zip`
-
-The ZIP contains complete unedited conversations, original AI-produced artifacts, and inherited Assignment 2 provenance. Evidence is submitted separately from GitHub. A live deployment is optional under the supplied assignment instructions.
+- Confirm case study content and write the personal Figma reflection in your own words.
+- Open the deployed site while signed out, then check it on a phone and in a second browser. Verify links, navigation, responsive layout, the GitHub list, and the contact demo.
+- Run Mobile Lighthouse on the deployed URL. Record the date, browser, and scores if used in the presentation.
+- Review the AI usage log, capture the complete conversations and original outputs, and sign and date the declaration.
+- Verify the public repository and deployment links, play the full presentation recording, and confirm the Blackboard submission items.
