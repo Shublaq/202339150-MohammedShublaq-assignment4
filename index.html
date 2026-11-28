@@ -1,253 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mohammed Shublaq's software engineering portfolio: Java projects, interface design, and recent GitHub repositories.">
+    <meta name="description" content="Mohammed Shublaq’s software engineering portfolio with Java, Figma, and web engineering coursework.">
     <title>Mohammed Shublaq | Portfolio</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/script.js" defer></script>
 </head>
-
 <body>
     <a class="skipLink" href="#mainContent">Skip to main content</a>
-    <!-- Header containing the navigation and introduction -->
-    <header id="home">
-        <nav aria-label="Main navigation">
-            <a href="#home">Mohammed Shublaq</a>
+    <div class="siteShell" id="home">
+        <nav class="siteNav" aria-label="Main navigation">
+            <a class="brand" href="#home"><span aria-hidden="true">MS</span> Mohammed Shublaq</a>
             <ul>
-                <li>
-                    <a href="#about">About</a>
-                </li>
-
-                <li>
-                    <a href="#projects">Projects</a>
-                </li>
-
-                <li>
-                    <a href="#kfupm-hub">KFUPM Hub</a>
-                </li>
-
-                <li>
-                    <a href="#github">GitHub</a>
-                </li>
-
-                <li>
-                    <a href="#contact">Contact</a>
-                </li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#github">GitHub</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
             <button id="themeToggle" class="themeSwitch" type="button" role="switch"
-                aria-checked="false" aria-label="Dark theme" title="Switch to dark theme" disabled>
-                <span class="themeLabel" aria-hidden="true">Theme</span>
-                <span class="themeTrack" aria-hidden="true"><span class="themeThumb"></span></span>
-                <span id="themeState" class="themeState" aria-hidden="true">Light</span>
+                aria-checked="false" aria-label="Dark theme" disabled>
+                <span class="themeSun" aria-hidden="true">☀</span>
+                <span class="themeMoon" aria-hidden="true">☾</span>
             </button>
         </nav>
 
-        <div class="intro">
-            <div class="introCopy">
-                <p id="greeting">Hello, I am</p>
-                <h1>Mohammed<br>Shublaq</h1>
-                <p class="tagline">I’m a KFUPM software engineering student interested in making interfaces easier to use.</p>
-                <div class="introActions">
-                    <a href="#kfupm-hub" class="primaryButton">Explore KFUPM Hub</a>
-                    <a href="#projects">See my projects</a>
-                </div>
+        <main id="mainContent" tabindex="-1">
+            <div class="introGrid">
+                <header class="intro tile">
+                    <p id="greeting">Hello, I am</p>
+                    <h1>Mohammed<br>Shublaq</h1>
+                    <p class="tagline">KFUPM software engineering student interested in building interfaces people can figure out quickly.</p>
+                    <a href="#projects" class="heroButton">View projects</a>
+                </header>
+                <aside class="university tile" aria-label="University">
+                    <span class="universityMark" aria-hidden="true">KFUPM</span>
+                    <p>King Fahd University of<br>Petroleum &amp; Minerals</p>
+                    <span class="universityLine" aria-hidden="true"></span>
+                </aside>
+                <section id="skills" class="skills tile" aria-labelledby="skillsHeading">
+                    <h2 id="skillsHeading">Skills</h2>
+                    <ul class="skillsList">
+                        <li><a href="#room-booking" data-project-skill="java"><img src="assets/icons/java.png" width="32" height="32" alt="">Java</a></li>
+                        <li><a href="#room-booking" data-project-skill="java"><img src="assets/icons/javafx.png" width="32" height="32" alt="">JavaFX</a></li>
+                        <li><a href="#html-lab"><img src="assets/icons/html.png" width="32" height="32" alt="">HTML</a></li>
+                        <li><img src="assets/icons/css.png" width="32" height="32" alt="">CSS</li>
+                        <li><a href="#js-lab"><img src="assets/icons/javascript.png" width="32" height="32" alt="">JavaScript</a></li>
+                        <li><img src="assets/icons/python.png" width="32" height="32" alt="">Python</li>
+                        <li><a href="#kfupm-hub" data-project-skill="design"><img src="assets/icons/figma.png" width="32" height="32" alt="">Figma</a></li>
+                    </ul>
+                </section>
+                <section id="about" class="about tile" aria-labelledby="aboutHeading">
+                    <h2 id="aboutHeading">About me</h2>
+                    <p>I’m a junior at KFUPM. I’ve worked with Java and Python, and I enjoy using Figma to see how layout and button placement affect the way people navigate an app.</p>
+                </section>
             </div>
-            <figure class="introPreview">
-                <img src="assets/images/kfupm-hub.webp" width="1250" height="670"
-                    alt="KFUPM Hub student sign-in screen with a form and a university welcome panel">
-                <figcaption>Student sign-in screen from our Figma prototype</figcaption>
-            </figure>
-        </div>
-    </header>
 
-    <!-- Main portfolio content -->
-    <main id="mainContent" tabindex="-1">
-        <section id="kfupm-hub" class="pageSection hubSection" aria-labelledby="hubHeading">
-            <div class="hubStory">
-                <h2 id="hubHeading">KFUPM Hub</h2>
-                <p class="hubLead">Assignments, announcements, and course files are easy to miss when they’re spread across Blackboard, email, and Teams. Our team designed a Figma prototype to bring those tasks together.</p>
-                <h3>What I enjoyed in Figma</h3>
-                <p>I liked deciding where things should go on a page and linking screens with buttons so someone could click through the prototype. We went through several versions of the homepage and worked with students to make it easier to use. Working together in the same Figma file was one of my favorite parts.</p>
-            </div>
-            <div class="hubDemo">
-                <h3>Try the student hub concept</h3>
-                <p class="muted">Illustrative content created for this portfolio demo.</p>
-                <fieldset class="hubChoices">
-                    <legend>What do you need to check?</legend>
-                    <input type="radio" name="hub-view" id="hub-assignments" aria-controls="assignments-panel" checked>
-                    <label for="hub-assignments">Assignments</label>
-                    <input type="radio" name="hub-view" id="hub-announcements" aria-controls="announcements-panel">
-                    <label for="hub-announcements">Announcements</label>
-                    <input type="radio" name="hub-view" id="hub-files" aria-controls="files-panel">
-                    <label for="hub-files">Course files</label>
-                    <div class="hubPanels">
-                        <section class="hubPanel" id="assignments-panel" aria-labelledby="assignments-title">
-                            <h4 id="assignments-title">Due next</h4>
-                            <p><strong>Web Engineering</strong> · Portfolio reflection</p>
-                            <p class="muted">Due Thursday at 11:59 PM</p>
-                        </section>
-                        <section class="hubPanel" id="announcements-panel" aria-labelledby="announcements-title">
-                            <h4 id="announcements-title">Latest update</h4>
-                            <p><strong>Web Engineering</strong> · Portfolio demo</p>
-                            <p class="muted">Bring a laptop to the next class for the demo.</p>
-                        </section>
-                        <section class="hubPanel" id="files-panel" aria-labelledby="files-title">
-                            <h4 id="files-title">Recently shared</h4>
-                            <p><strong>Web Engineering</strong> · Demo checklist</p>
-                            <p class="muted">Review the checklist before recording.</p>
-                        </section>
+            <section id="projects" class="pageSection" aria-labelledby="projectsHeading">
+                <h2 id="projectsHeading">Projects</h2>
+                <div class="projectControls">
+                    <div class="projectFilters" role="group" aria-label="Filter projects">
+                        <button type="button" class="filterButton" data-filter="all" aria-pressed="true" disabled>All</button>
+                        <button type="button" class="filterButton" data-filter="java" aria-pressed="false" disabled>Java</button>
+                        <button type="button" class="filterButton" data-filter="design" aria-pressed="false" disabled>UI/UX</button>
                     </div>
-                </fieldset>
-            </div>
-        </section>
-
-        <!-- Personal background and skills -->
-        <section id="about" class="pageSection">
-            <h2>About Me</h2>
-            <p>
-                I am a junior software engineering student at KFUPM with a strong
-                interest in technology and a growing passion for web development.
-                I have experience with object oriented programming in Java,
-                basic programming in Python, and interface design
-                using Figma. I am currently developing my web engineering skills,
-                and my goal is to become a full stack web developer who builds
-                useful applications with real impact.
-            </p>
-
-            <h3>Skills</h3>
-            <ul class="skillsList">
-                <li>Java</li>
-                <li>JavaFX</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-                <li>Python</li>
-                <li>Figma</li>
-            </ul>
-        </section>
-        
-        <!-- Previous project examples -->
-        <section id="projects" class="pageSection">
-            <h2>Projects</h2>
-
-            <div class="projectFilters" role="group" aria-label="Filter projects">
-                <button type="button" class="filterButton" data-filter="all" aria-pressed="true">
-                    All
-                </button>
-            
-                <button type="button" class="filterButton" data-filter="java" aria-pressed="false">
-                    Java
-                </button>
-            
-                <button type="button" class="filterButton" data-filter="design" aria-pressed="false">
-                    UI/UX
-                </button>
-            </div>
-
-            <div class="projectSort">
-                <label for="projectSort">Sort projects</label>
-                <select id="projectSort" disabled>
-                    <option value="featured">Featured order</option>
-                    <option value="az">Title: A–Z</option>
-                    <option value="za">Title: Z–A</option>
-                </select>
-            </div>
-            <p id="projectCount" class="muted" role="status" aria-atomic="true">2 of 2 projects shown.</p>
-
-            <div id="projectsGrid" class="projectsGrid">
-                <article class="projectCard" data-category="java">
-                <img
-                    src="assets/images/room-booking.webp"
-                    alt="Room booking user interface with search fields, available rooms, and reservations"
-                    width="1800"
-                    height="1200"
-                    loading="lazy"
-                >
-                    <h3>KFUPM Room Booking System</h3>
-                    <p>
-                        I collaborated on a room booking application developed
-                        with Java and JavaFX. The application allowed users to
-                        check room availability, make reservations, review
-                        bookings, and sign in through separate user and
-                        administrator accounts.
-                    </p>
-                </article>
-
-                <article class="projectCard" data-category="design">
-                <img
-                    src="assets/images/kfupm-hub.webp"
-                    alt="KFUPM Hub prototype student login screen with a welcome panel and university logo"
-                    width="1250"
-                    height="670"
-                    loading="lazy"
-                >
-                    <h3>KFUPM Hub</h3>
-                    <p>
-                        I helped design a Figma prototype for a student hub that
-                        brings coursework and instructor updates into one place.
-                    </p>
-                    <div class="projectCardAction">
-                        <a class="textLink" href="#kfupm-hub">Read the case study and try the demo</a>
+                    <div class="projectSort">
+                        <label for="projectSort">Sort projects</label>
+                        <select id="projectSort" disabled>
+                            <option value="featured">Featured order</option>
+                            <option value="az">Title: A–Z</option>
+                            <option value="za">Title: Z–A</option>
+                        </select>
                     </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Public GitHub data loads independently of the featured projects. -->
-        <section id="github" class="pageSection" aria-labelledby="githubHeading">
-            <h2 id="githubHeading">Recent GitHub Repositories</h2>
-            <p>A live look at my recent public work, including portfolio assignments and other projects.</p>
-            <p><a class="textLink" href="https://github.com/Shublaq?tab=repositories">View all my repositories on GitHub</a></p>
-            <p id="githubStatus" class="muted" role="status" aria-atomic="true"></p>
-            <button id="githubRetry" type="button" class="primaryButton" hidden>Retry loading repositories</button>
-            <div id="githubRepos" class="repositoriesGrid" aria-busy="false"></div>
-            <noscript>Enable JavaScript to load recent repositories, or use the GitHub link above.</noscript>
-        </section>
-
-        <!-- Contact information and form -->
-        <section id="contact" class="pageSection">
-            <h2>Contact Me</h2>
-
-            <p>
-                You can contact me at
-                <a href="mailto:mohammed.sheblaq@gmail.com">mohammed.sheblaq@gmail.com</a>.
-                The form below demonstrates browser validation.
-            </p>
-
-            <p class="formNote">
-                This is a demo form. Messages are not sent.
-            </p>
-
-            <form id="contactForm">
-                <div class="formGroup">
-                    <label for="name">Name</label>
-                    <input id="name" type="text" required>
                 </div>
-                
-                <div class="formGroup">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" required>
+                <p id="projectCount" class="muted projectCount" role="status" aria-atomic="true">2 of 2 projects shown.</p>
+                <div id="projectsGrid" class="projectsGrid">
+                    <article id="kfupm-hub" class="projectCard tile" data-category="design" tabindex="-1">
+                        <div class="projectVisual projectVisualHub">
+                            <img src="assets/images/kfupm-hub.webp" alt="KFUPM Hub prototype student sign-in screen"
+                                width="1250" height="670" loading="lazy" decoding="async">
+                        </div>
+                        <div class="projectCopy">
+                            <p class="projectType">UI/UX · Figma</p>
+                            <h3>KFUPM Hub</h3>
+                            <p>Our team prototyped a student hub for assignments, announcements, course files, and instructor updates. I worked on page layouts and connected screens with buttons. We revised the homepage several times with student feedback.</p>
+                        </div>
+                    </article>
+                    <article id="room-booking" class="projectCard tile" data-category="java" tabindex="-1">
+                        <div class="projectVisual projectVisualJava">
+                            <img src="assets/images/room-booking.webp" alt="Room booking app showing search, available rooms, and reservations"
+                                width="1800" height="1200" loading="lazy" decoding="async">
+                        </div>
+                        <div class="projectCopy">
+                            <p class="projectType">Desktop app · JavaFX</p>
+                            <h3>KFUPM Room Booking System</h3>
+                            <p>I collaborated on a Java and JavaFX application for checking room availability, making reservations, and reviewing bookings. It supported separate accounts for users and administrators.</p>
+                        </div>
+                    </article>
                 </div>
+            </section>
 
-                <div class="formGroup">
-                    <label for="message">Message</label>
-                    <textarea id="message" rows="6" required></textarea>
+            <section id="github" class="pageSection" aria-labelledby="githubHeading">
+                <h2 id="githubHeading">GitHub coursework</h2>
+                <p class="sectionIntro">Three Web Engineering labs. GitHub may ask you to sign in with course access.</p>
+                <div class="repositoriesGrid">
+                    <article id="html-lab" class="repositoryCard tile">
+                        <img src="assets/icons/html.png" width="34" height="34" alt="">
+                        <h3><a href="https://github.com/Web-Engineering-KFUPM/261-kfupm-swe-363-2-2-more-html-shublaq">More HTML</a></h3>
+                    </article>
+                    <article id="js-lab" class="repositoryCard tile">
+                        <img src="assets/icons/javascript.png" width="34" height="34" alt="">
+                        <h3><a href="https://github.com/Web-Engineering-KFUPM/261-kfupm-swe-363-4-2-js-advance-shublaq">Advanced JavaScript</a></h3>
+                    </article>
+                    <article id="react-lab" class="repositoryCard tile">
+                        <img src="assets/icons/react.png" width="34" height="34" alt="">
+                        <h3><a href="https://github.com/Web-Engineering-KFUPM/261-kfupm-swe-363-5-5-react-advance-shublaq">Advanced React</a></h3>
+                    </article>
                 </div>
+            </section>
 
-                <button id="validateMessage" type="submit" class="primaryButton" disabled>Check message</button>
-                <p id="formStatus" role="status" aria-atomic="true"></p>
-            </form>
-        </section>
-    </main>
-
-    <!-- Page footer -->
-    <footer>
-        <p>© 2026 Mohammed Shublaq. All rights reserved.</p>
-    </footer>
+            <section id="contact" class="pageSection contact tile" aria-labelledby="contactHeading">
+                <div>
+                    <h2 id="contactHeading">Contact</h2>
+                    <p>For questions about my work, <a href="mailto:mohammed.sheblaq@gmail.com">email me</a>.</p>
+                </div>
+                <form id="contactForm">
+                    <p class="formNote muted">This form demonstrates validation with sample input.</p>
+                    <div class="formGroup">
+                        <label for="name">Name</label>
+                        <input id="name" type="text" required>
+                    </div>
+                    <div class="formGroup">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" required>
+                    </div>
+                    <div class="formGroup">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="4" required></textarea>
+                    </div>
+                    <button id="validateMessage" type="submit" class="primaryButton" disabled>Check message</button>
+                    <p id="formStatus" role="status" aria-atomic="true"></p>
+                </form>
+            </section>
+        </main>
+        <footer><p>© 2026 Mohammed Shublaq</p><a href="#home">Back to top</a></footer>
+    </div>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Select the text and get the visitor's current hour.
-let greeting = document.getElementById("greeting");
-let currentHour = new Date().getHours();
+const greeting = document.getElementById("greeting");
+const currentHour = new Date().getHours();
 
 // Change the greeting according to the current time.
 if (currentHour < 12) {
@@ -28,6 +28,9 @@ const sortSelect = document.getElementById("projectSort");
 const projectCount = document.getElementById("projectCount");
 // Controls already occupy their final space in HTML; enable rather than reveal them.
 sortSelect.disabled = false;
+filterButtons.forEach(function (button) {
+    button.disabled = false;
+});
 
 function renderProjects() {
     const orderedCards = [...projectCards];
@@ -71,6 +74,30 @@ sortSelect.addEventListener("change", function () {
 });
 renderProjects();
 
+// A skill link can point to a card hidden by the current filter.
+function revealProject(category) {
+    if (state.category !== "all" && state.category !== category) {
+        state.category = "all";
+        renderProjects();
+    }
+}
+
+document.querySelectorAll("[data-project-skill]").forEach(function (link) {
+    link.addEventListener("click", function () {
+        revealProject(link.dataset.projectSkill);
+    });
+});
+
+window.addEventListener("hashchange", function () {
+    const card = projectCards.find(function (project) {
+        return "#" + project.id === window.location.hash;
+    });
+    if (card && card.hidden) {
+        revealProject(card.dataset.category);
+        card.scrollIntoView();
+    }
+});
+
 // Keep the button, document theme, and stored preference in sync.
 const themeToggle = document.getElementById("themeToggle");
 themeToggle.disabled = false;
@@ -80,10 +107,10 @@ function renderTheme() {
     const isDark = state.theme === "dark";
     themeToggle.setAttribute("aria-checked", String(isDark));
     themeToggle.title = isDark ? "Switch to light theme" : "Switch to dark theme";
-    document.getElementById("themeState").textContent = isDark ? "Dark" : "Light";
 }
 
 renderTheme();
+document.documentElement.classList.add("themeReady");
 themeToggle.addEventListener("click", function () {
     state.theme = state.theme === "dark" ? "light" : "dark";
     renderTheme();
@@ -94,92 +121,20 @@ themeToggle.addEventListener("click", function () {
     }
 });
 
-// Load public repositories without credentials or a backend.
-const githubRepos = document.getElementById("githubRepos");
-const githubStatus = document.getElementById("githubStatus");
-const githubRetry = document.getElementById("githubRetry");
-const githubEndpoint = "https://api.github.com/users/Shublaq/repos?sort=updated&per_page=6&type=owner";
-let githubLoading = false;
-
-function createRepositoryCard(repository) {
-    const card = document.createElement("article");
-    card.className = "repositoryCard";
-    const title = document.createElement("h3");
-    const link = document.createElement("a");
-    // Restrict API-provided destinations to this profile's HTTPS GitHub pages.
-    const url = new URL(repository.html_url);
-    if (url.origin !== "https://github.com" || !url.pathname.startsWith("/Shublaq/")) {
-        throw new Error("Unexpected repository link.");
-    }
-    link.href = url.href;
-    // Give portfolio coursework a readable title without changing the real link.
-    const assignment = repository.name.match(/^202339150-MohammedShublaq-assignment(\d+)$/i);
-    link.textContent = assignment ? `Portfolio — Assignment ${assignment[1]}` : repository.name;
-    title.append(link);
-
-    const description = document.createElement("p");
-    const providedDescription = typeof repository.description === "string"
-        ? repository.description.trim()
-        : "";
-    description.textContent = providedDescription || (assignment
-        ? "Source code and documentation for this portfolio coursework."
-        : "Explore the source code and README on GitHub.");
-    const language = document.createElement("p");
-    language.className = "muted repositoryLanguage";
-    language.textContent = repository.language || "Repository";
-    // textContent treats external descriptions as text rather than executable HTML.
-    card.append(title, description, language);
-    return card;
-}
-
-async function loadRepositories() {
-    if (githubLoading) return;
-    githubLoading = true;
-    githubRetry.hidden = true;
-    githubRetry.disabled = true;
-    githubRepos.setAttribute("aria-busy", "true");
-    githubStatus.textContent = "Loading GitHub repositories…";
-    const controller = new AbortController();
-    const timeout = setTimeout(function () { controller.abort(); }, 10000);
-
-    try {
-        const response = await fetch(githubEndpoint, { signal: controller.signal });
-        if (!response.ok) {
-            const error = new Error("GitHub request failed.");
-            error.rateLimited = response.status === 403 || response.status === 429;
-            throw error;
-        }
-        const repositories = await response.json();
-        if (!Array.isArray(repositories) || repositories.some(function (repository) {
-            return !repository || typeof repository.name !== "string" ||
-                typeof repository.html_url !== "string";
-        })) {
-            throw new Error("Unexpected GitHub response.");
-        }
-
-        const fragment = document.createDocumentFragment();
-        repositories.slice(0, 6).forEach(function (repository) {
-            fragment.append(createRepositoryCard(repository));
+// Animate visible sections once. Content stays readable if motion is disabled.
+if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("sectionArrived");
+                observer.unobserve(entry.target);
+            }
         });
-        githubRepos.replaceChildren(fragment);
-        githubStatus.textContent = repositories.length
-            ? "Recent repositories loaded from GitHub."
-            : "No public repositories are available yet.";
-    } catch (error) {
-        githubStatus.textContent = error.rateLimited
-            ? "GitHub is limiting requests right now. Please try again later, or use the GitHub link above."
-            : "Unable to load GitHub repositories. Check your connection and retry, or use the GitHub link above.";
-        githubRetry.hidden = false;
-    } finally {
-        clearTimeout(timeout);
-        githubLoading = false;
-        githubRetry.disabled = false;
-        githubRepos.setAttribute("aria-busy", "false");
-    }
+    });
+    document.querySelectorAll(".pageSection").forEach(function (section) {
+        observer.observe(section);
+    });
 }
-
-githubRetry.addEventListener("click", loadRepositories);
-loadRepositories();
 
 // Select the form, its fields, and the feedback paragraph.
 const contactForm = document.getElementById("contactForm");
