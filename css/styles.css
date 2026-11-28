@@ -63,8 +63,7 @@ button, input, textarea, select { font: inherit; }
 
 button:focus-visible,
 a:focus-visible,
-select:focus-visible,
-summary:focus-visible {
+select:focus-visible {
     outline: 3px solid var(--link);
     outline-offset: 4px;
 }
@@ -170,32 +169,115 @@ nav :focus-visible { outline-color: var(--hero-accent); }
 .intro {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 100px 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    padding: clamp(48px, 8vw, 104px) 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
 }
 
-.intro > p:first-child {
+#greeting {
     color: var(--hero-accent);
-    font-size: 20px;
-    margin-bottom: 8px;
+    font-size: 18px;
+    margin-bottom: 12px;
 }
 
 .intro h1 {
     color: var(--hero-text);
-    font-size: clamp(36px, 5vw, 52px);
-    line-height: 1.2;
-    margin-bottom: 16px;
+    font-size: clamp(38px, 6vw, 78px);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 22px;
     overflow-wrap: anywhere;
 }
 
 .tagline {
-    max-width: 700px;
+    max-width: 34ch;
     color: var(--hero-muted);
-    font-size: 21px;
+    font-size: clamp(17px, 2vw, 20px);
     margin-bottom: 28px;
 }
+
+.introActions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.introActions > a:not(.primaryButton) { color: var(--hero-accent); }
+.intro a:focus-visible { outline-color: var(--hero-accent); }
+
+.introPreview {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #657c9e;
+    border-radius: 16px;
+    background-color: #172945;
+}
+
+.introPreview img { display: block; width: 100%; height: auto; }
+.introPreview figcaption { padding: 12px 16px; color: var(--hero-muted); font-size: 14px; }
+
+.hubSection {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(26px, 5vw, 64px);
+}
+
+.hubLead { margin-bottom: 24px; }
+.hubDemo {
+    min-width: 0;
+    padding: clamp(16px, 3vw, 28px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.hubChoices { min-width: 0; margin-top: 18px; border: 0; }
+.hubChoices legend { margin-bottom: 10px; font-weight: 700; }
+
+.hubChoices input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+
+.hubChoices label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 4px 8px 0;
+    padding: 7px 12px;
+    border: 1px solid var(--link);
+    border-radius: 8px;
+    color: var(--link);
+    cursor: pointer;
+}
+
+.hubChoices input:focus-visible + label {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+}
+
+.hubChoices input:checked + label {
+    background: var(--button-bg);
+    border-color: var(--button-bg);
+    color: var(--button-text);
+    font-weight: 700;
+}
+
+.hubPanels {
+    min-height: 133px;
+    margin-top: 6px;
+    padding: 14px 16px;
+    background: var(--page);
+    border-radius: 8px;
+}
+
+.hubPanel { display: none; }
+.hubPanel h4 { margin-bottom: 6px; color: var(--heading); }
+
+#hub-assignments:checked ~ .hubPanels #assignments-panel,
+#hub-announcements:checked ~ .hubPanels #announcements-panel,
+#hub-files:checked ~ .hubPanels #files-panel { display: block; }
 
 .primaryButton {
     display: inline-block;
@@ -210,7 +292,6 @@ nav :focus-visible { outline-color: var(--hero-accent); }
 }
 
 .primaryButton:hover { background-color: var(--button-hover); }
-.intro .primaryButton:focus-visible { outline-color: var(--hero-accent); }
 
 .pageSection {
     max-width: 1100px;
@@ -299,26 +380,7 @@ select {
 .projectCard h3 { padding: 24px 24px 0; }
 .projectCard p { padding: 0 24px 24px; }
 
-.projectCaseStudy {
-    margin: 0 24px 24px;
-    border-top: 1px solid var(--border);
-}
-
-.projectCaseStudy summary {
-    min-height: 44px;
-    padding: 10px 0;
-    color: var(--link);
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.projectCaseStudy dt {
-    margin-top: 12px;
-    color: var(--heading);
-    font-weight: 700;
-}
-
-.projectCaseStudy dd { margin-top: 3px; }
+.projectCardAction { padding: 0 24px 24px; }
 
 .repositoriesGrid {
     display: grid;
@@ -384,14 +446,14 @@ footer {
 }
 
 @media (max-width: 900px) {
-    .projectsGrid { grid-template-columns: minmax(0, 1fr); }
+    .intro, .hubSection, .projectsGrid { grid-template-columns: minmax(0, 1fr); }
     .projectCard { width: 100%; max-width: 700px; margin: 0 auto; }
 }
 
 @media (max-width: 600px) {
     nav { flex-direction: column; gap: 16px; padding: 20px; }
     nav ul { justify-content: center; gap: 16px; }
-    .intro { padding: 50px 20px; align-items: center; text-align: center; }
+    .intro { padding: 44px 20px; }
     .tagline { font-size: 18px; }
     .pageSection { padding: 60px 20px; }
     .pageSection h2 { font-size: 30px; }

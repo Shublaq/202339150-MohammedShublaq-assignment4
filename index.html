@@ -28,6 +28,10 @@
                 </li>
 
                 <li>
+                    <a href="#kfupm-hub">KFUPM Hub</a>
+                </li>
+
+                <li>
                     <a href="#github">GitHub</a>
                 </li>
 
@@ -44,15 +48,64 @@
         </nav>
 
         <div class="intro">
-            <p id="greeting">Hello, I am</p>
-            <h1>Mohammed Shublaq</h1>
-            <p class="tagline">Junior Software Engineering Student | Aspiring Full Stack Web Developer</p>
-            <a href="#projects" class="primaryButton">View My Projects</a>
+            <div class="introCopy">
+                <p id="greeting">Hello, I am</p>
+                <h1>Mohammed<br>Shublaq</h1>
+                <p class="tagline">I’m a KFUPM software engineering student interested in making interfaces easier to use.</p>
+                <div class="introActions">
+                    <a href="#kfupm-hub" class="primaryButton">Explore KFUPM Hub</a>
+                    <a href="#projects">See my projects</a>
+                </div>
+            </div>
+            <figure class="introPreview">
+                <img src="assets/images/kfupm-hub.webp" width="1250" height="670"
+                    alt="KFUPM Hub student sign-in screen with a form and a university welcome panel">
+                <figcaption>Student sign-in screen from our Figma prototype</figcaption>
+            </figure>
         </div>
     </header>
 
     <!-- Main portfolio content -->
     <main id="mainContent" tabindex="-1">
+        <section id="kfupm-hub" class="pageSection hubSection" aria-labelledby="hubHeading">
+            <div class="hubStory">
+                <h2 id="hubHeading">KFUPM Hub</h2>
+                <p class="hubLead">Assignments, announcements, and course files are easy to miss when they’re spread across Blackboard, email, and Teams. Our team designed a Figma prototype to bring those tasks together.</p>
+                <h3>What I enjoyed in Figma</h3>
+                <p>I liked deciding where things should go on a page and linking screens with buttons so someone could click through the prototype. We went through several versions of the homepage and worked with students to make it easier to use. Working together in the same Figma file was one of my favorite parts.</p>
+            </div>
+            <div class="hubDemo">
+                <h3>Try the student hub concept</h3>
+                <p class="muted">Illustrative content created for this portfolio demo.</p>
+                <fieldset class="hubChoices">
+                    <legend>What do you need to check?</legend>
+                    <input type="radio" name="hub-view" id="hub-assignments" aria-controls="assignments-panel" checked>
+                    <label for="hub-assignments">Assignments</label>
+                    <input type="radio" name="hub-view" id="hub-announcements" aria-controls="announcements-panel">
+                    <label for="hub-announcements">Announcements</label>
+                    <input type="radio" name="hub-view" id="hub-files" aria-controls="files-panel">
+                    <label for="hub-files">Course files</label>
+                    <div class="hubPanels">
+                        <section class="hubPanel" id="assignments-panel" aria-labelledby="assignments-title">
+                            <h4 id="assignments-title">Due next</h4>
+                            <p><strong>Web Engineering</strong> · Portfolio reflection</p>
+                            <p class="muted">Due Thursday at 11:59 PM</p>
+                        </section>
+                        <section class="hubPanel" id="announcements-panel" aria-labelledby="announcements-title">
+                            <h4 id="announcements-title">Latest update</h4>
+                            <p><strong>Web Engineering</strong> · Portfolio demo</p>
+                            <p class="muted">Bring a laptop to the next class for the demo.</p>
+                        </section>
+                        <section class="hubPanel" id="files-panel" aria-labelledby="files-title">
+                            <h4 id="files-title">Recently shared</h4>
+                            <p><strong>Web Engineering</strong> · Demo checklist</p>
+                            <p class="muted">Review the checklist before recording.</p>
+                        </section>
+                    </div>
+                </fieldset>
+            </div>
+        </section>
+
         <!-- Personal background and skills -->
         <section id="about" class="pageSection">
             <h2>About Me</h2>
@@ -138,17 +191,9 @@
                         I helped design a Figma prototype for a student hub that
                         brings coursework and instructor updates into one place.
                     </p>
-                    <details class="projectCaseStudy">
-                        <summary>Explore the KFUPM Hub case study</summary>
-                        <dl>
-                            <dt>The problem</dt>
-                            <dd>Students switch between Blackboard, email, and Microsoft Teams to check coursework and instructor updates.</dd>
-                            <dt>The design</dt>
-                            <dd>Our team used requirements analysis and interface design to bring assignments, announcements, course files, and a calendar into one prototype. The preview above shows the student sign-in screen.</dd>
-                            <dt>What I learned</dt>
-                            <dd>I enjoyed working in Figma and seeing how a list of requirements could become a prototype that someone could click through.</dd>
-                        </dl>
-                    </details>
+                    <div class="projectCardAction">
+                        <a class="textLink" href="#kfupm-hub">Read the case study and try the demo</a>
+                    </div>
                 </article>
             </div>
         </section>
